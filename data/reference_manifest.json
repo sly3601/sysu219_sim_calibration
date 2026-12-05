@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/sly3601/219_ws",
+  "source_revision": "1a730c8a147fc08a91d95488110fb0d0a996d99e",
+  "source_files": {
+    "samples.csv": {
+      "url": "https://raw.githubusercontent.com/sly3601/219_ws/1a730c8a147fc08a91d95488110fb0d0a996d99e/src/quadruped_ros2_control-humble/controllers/sysu219_guide_controller/dynamics_identification/data/samples.csv",
+      "git_blob": "d41a4b60e7cb4799db31119ab950a69c11446507",
+      "sha256_lf": "da84445ac182906f036aa9728f796a6a864ae1160f369f76716d7bc846ee96b7"
+    },
+    "metadata.json": {
+      "url": "https://raw.githubusercontent.com/sly3601/219_ws/1a730c8a147fc08a91d95488110fb0d0a996d99e/src/quadruped_ros2_control-humble/controllers/sysu219_guide_controller/dynamics_identification/data/metadata.json",
+      "git_blob": "6ff0c9dc816072c67ab0235b23b86ef37c61fa8c",
+      "sha256_lf": "e96f6dec79662c9e0189c444a1c64e0fb84d19bbf29466b81266b2690f177b9c"
+    }
+  },
+  "source_capture": {
+    "joint_order": [
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint"
+    ],
+    "units": {
+      "q": "rad",
+      "dq": "rad/s",
+      "tau": "N*m",
+      "imu_angular_velocity": "rad/s",
+      "imu_acceleration": "m/s^2"
+    },
+    "control_mode": "MIT; existing mapped output-shaft joint coordinates",
+    "nominal_sample_rate_hz": 250,
+    "average_sample_rate_hz": 234.58593190564457,
+    "timestamp_kind": "controller interface snapshot; not motor receipt or measurement time",
+    "feedback_torque": "existing effort estimate; no extra scaling or calibration",
+    "command_sampling_point": "controller output before existing hardware clamp and protocol quantization",
+    "center_rad": [
+      0,
+      0.5135,
+      -1.605
+    ],
+    "stand_kp": 260,
+    "stand_kd": 3.8,
+    "flag_bits": {
+      "1": "stopped_or_holding",
+      "2": "nonfinite_joint_feedback",
+      "4": "imu_missing_or_nonfinite",
+      "8": "sample_interval_abnormal"
+    },
+    "repeated_feedback_note": "exact repetition is observable; it does not prove stale CAN data",
+    "single_joint_frequency_hz": 0.5,
+    "combined_frequencies_hz": [
+      0.3,
+      0.6,
+      1.2
+    ],
+    "validation_base_frequencies_hz": [
+      0.4,
+      0.8,
+      1.1
+    ],
+    "validation_second_trial_frequency_shift_hz": 0.05
+  },
+  "csv_file": "fixed_base_reference.csv",
+  "csv_sha256": "b4e1801f00fa56ae0ba0dd4891de0e7950fc0d62e2c94a252befd2d83d8d8009",
+  "split_counts": {
+    "fit": 52862,
+    "holdout": 18692
+  },
+  "segments": [
+    {
+      "segment_id": "static_0",
+      "split": "fit",
+      "action": "static",
+      "trial": 0,
+      "samples": 3509,
+      "duration_s": 15.003798818
+    },
+    {
+      "segment_id": "static_1",
+      "split": "fit",
+      "action": "static",
+      "trial": 1,
+      "samples": 3564,
+      "duration_s": 15.000000728
+    },
+    {
+      "segment_id": "static_2",
+      "split": "fit",
+      "action": "static",
+      "trial": 2,
+      "samples": 3490,
+      "duration_s": 15.000078973
+    },
+    {
+      "segment_id": "hip_0",
+      "split": "fit",
+      "action": "hip",
+      "trial": 0,
+      "samples": 4724,
+      "duration_s": 19.996210961
+    },
+    {
+      "segment_id": "thigh_0",
+      "split": "fit",
+      "action": "thigh",
+      "trial": 0,
+      "samples": 4698,
+      "duration_s": 20.003954472
+    },
+    {
+      "segment_id": "calf_0",
+      "split": "fit",
+      "action": "calf",
+      "trial": 0,
+      "samples": 4669,
+      "duration_s": 20.000053204
+    },
+    {
+      "segment_id": "combined_0",
+      "split": "fit",
+      "action": "combined",
+      "trial": 0,
+      "samples": 9330,
+      "duration_s": 40.00001836
+    },
+    {
+      "segment_id": "combined_1",
+      "split": "fit",
+      "action": "combined",
+      "trial": 1,
+      "samples": 9425,
+      "duration_s": 40.000061074
+    },
+    {
+      "segment_id": "combined_2",
+      "split": "fit",
+      "action": "combined",
+      "trial": 2,
+      "samples": 9453,
+      "duration_s": 40.000123705
+    },
+    {
+      "segment_id": "validation_0",
+      "split": "holdout",
+      "action": "validation",
+      "trial": 0,
+      "samples": 9219,
+      "duration_s": 40.000125398
+    },
+    {
+      "segment_id": "validation_1",
+      "split": "holdout",
+      "action": "validation",
+      "trial": 1,
+      "samples": 9473,
+      "duration_s": 40.000086882
+    }
+  ],
+  "time_s": "Relative steady_ns per segment; each segment starts at zero.",
+  "dt_s": "Elapsed time between consecutive recorded snapshots in a segment, blank on its first row.",
+  "torque_estimate_columns": "FL_*_tau_est is a driver effort estimate, not measured joint torque."
+}

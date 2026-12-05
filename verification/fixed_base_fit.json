@@ -1,0 +1,1103 @@
+{
+  "model": "fixed_base_fl.urdf",
+  "model_sha256": "964412940cecc2deb85662ac9409a6ded9f2110cc43bdb51f47fa5bd83aae003",
+  "data": "fixed_base_reference.csv",
+  "data_sha256": "b4e1801f00fa56ae0ba0dd4891de0e7950fc0d62e2c94a252befd2d83d8d8009",
+  "physics_dt_s": 0.002,
+  "warmup_s": 0.5,
+  "max_replayed_duration_s": 40.0,
+  "joint_order": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf"
+  ],
+  "selection": "Minimize squared position error over the fit segments only. Holdout rows never select parameters.",
+  "search": {
+    "strategy": "Scrambled Halton samples plus baseline, zero-delay response anchors, and short delay anchors.",
+    "delay_max_ms": 16.0,
+    "response_max_ms": 12.0,
+    "halton_count": 24,
+    "seed": 219,
+    "evaluated_candidates_including_baseline": 33
+  },
+  "segments": [
+    {
+      "id": "combined_0",
+      "split": "fit",
+      "scored_steps": 19431
+    },
+    {
+      "id": "combined_1",
+      "split": "fit",
+      "scored_steps": 19506
+    },
+    {
+      "id": "combined_2",
+      "split": "fit",
+      "scored_steps": 19522
+    },
+    {
+      "id": "validation_0",
+      "split": "holdout",
+      "scored_steps": 19411
+    },
+    {
+      "id": "validation_1",
+      "split": "holdout",
+      "scored_steps": 19495
+    }
+  ],
+  "baseline": {
+    "delay_ms": 0.0,
+    "torque_response_ms": 4.0,
+    "fit": {
+      "joint_position_rmse_deg": [
+        1.4625246472939393,
+        1.0930268785305395,
+        0.3273530449101065
+      ],
+      "joint_velocity_rmse_rad_s": [
+        0.2380109923624321,
+        0.2804831663532071,
+        0.2430739969436346
+      ],
+      "position_rmse_all_deg": 1.0709569112316322
+    },
+    "holdout": {
+      "joint_position_rmse_deg": [
+        1.524968802673933,
+        1.1144633876095829,
+        0.32882902554276333
+      ],
+      "joint_velocity_rmse_rad_s": [
+        0.23961403198244977,
+        0.2819244381897713,
+        0.235491601663317
+      ],
+      "position_rmse_all_deg": 1.1069006308141665
+    }
+  },
+  "fitted": {
+    "delay_ms": 0.0,
+    "torque_response_ms": 0.0,
+    "fit": {
+      "joint_position_rmse_deg": [
+        1.4530029131263815,
+        1.0782791354949302,
+        0.3253912015344814
+      ],
+      "joint_velocity_rmse_rad_s": [
+        0.2299814074709428,
+        0.2730595558216457,
+        0.23878300082213907
+      ],
+      "position_rmse_all_deg": 1.0614114492243334
+    },
+    "holdout": {
+      "joint_position_rmse_deg": [
+        1.5170552862057498,
+        1.1019663925589342,
+        0.32698281690916525
+      ],
+      "joint_velocity_rmse_rad_s": [
+        0.2318815700868482,
+        0.27369944146300823,
+        0.23178260008194
+      ],
+      "position_rmse_all_deg": 1.0988940552949913
+    }
+  },
+  "holdout_improved": true,
+  "candidates": [
+    {
+      "delay_ms": 0.0,
+      "torque_response_ms": 4.0,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.4625246472939393,
+          1.0930268785305395,
+          0.3273530449101065
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2380109923624321,
+          0.2804831663532071,
+          0.2430739969436346
+        ],
+        "position_rmse_all_deg": 1.0709569112316322
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.524968802673933,
+          1.1144633876095829,
+          0.32882902554276333
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.23961403198244977,
+          0.2819244381897713,
+          0.235491601663317
+        ],
+        "position_rmse_all_deg": 1.1069006308141665
+      }
+    },
+    {
+      "delay_ms": 0.0,
+      "torque_response_ms": 0.0,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.4530029131263815,
+          1.0782791354949302,
+          0.3253912015344814
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2299814074709428,
+          0.2730595558216457,
+          0.23878300082213907
+        ],
+        "position_rmse_all_deg": 1.0614114492243334
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5170552862057498,
+          1.1019663925589342,
+          0.32698281690916525
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2318815700868482,
+          0.27369944146300823,
+          0.23178260008194
+        ],
+        "position_rmse_all_deg": 1.0988940552949913
+      }
+    },
+    {
+      "delay_ms": 0.0,
+      "torque_response_ms": 2.0,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.456356744379927,
+          1.0832684196174738,
+          0.3263788752151963
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2327717194519278,
+          0.2753855169465453,
+          0.2400997952909661
+        ],
+        "position_rmse_all_deg": 1.0647329252020865
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5198301595235995,
+          1.1061838635654917,
+          0.3280792594492511
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.23451785474372774,
+          0.2762729623551793,
+          0.23283520149341727
+        ],
+        "position_rmse_all_deg": 1.101689982752404
+      }
+    },
+    {
+      "delay_ms": 0.0,
+      "torque_response_ms": 6.0,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.4697281287901258,
+          1.1050842203229228,
+          0.3287123320187482
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24490838437300985,
+          0.28851792905112805,
+          0.24737395150745656
+        ],
+        "position_rmse_all_deg": 1.0784809848091668
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.530319158238166,
+          1.1241103081029813,
+          0.3297494176952097
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24619572487293184,
+          0.2906389648513222,
+          0.23938529154298224
+        ],
+        "position_rmse_all_deg": 1.1126897425195217
+      }
+    },
+    {
+      "delay_ms": 0.0,
+      "torque_response_ms": 8.0,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.4775150662492404,
+          1.1187439296712507,
+          0.330892958587205
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2540736876887943,
+          0.3009270569032233,
+          0.2532640996989484
+        ],
+        "position_rmse_all_deg": 1.0869113581171748
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5361015432828484,
+          1.1357785802808156,
+          0.3314353284217476
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2551414155188642,
+          0.3046646912300157,
+          0.245055681524105
+        ],
+        "position_rmse_all_deg": 1.1194418715929657
+      }
+    },
+    {
+      "delay_ms": 0.0,
+      "torque_response_ms": 12.0,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.4877079230124037,
+          1.1449499892891493,
+          0.3430017904198529
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.28266690185488874,
+          0.3490907482238695,
+          0.27232941270292377
+        ],
+        "position_rmse_all_deg": 1.1017918088880385
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5481214400588743,
+          1.1668631350131953,
+          0.34002095179572256
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.29091244503159963,
+          0.3676904218670362,
+          0.26601669122067484
+        ],
+        "position_rmse_all_deg": 1.1363485111946443
+      }
+    },
+    {
+      "delay_ms": 1.0,
+      "torque_response_ms": 4.0,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.4738652946833022,
+          1.104929947104042,
+          0.3296260346975415
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.23875676177148233,
+          0.2791689642769153,
+          0.2424241477430453
+        ],
+        "position_rmse_all_deg": 1.0804015330159529
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5420896113720957,
+          1.1330721952350997,
+          0.33427226328818105
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24045303618367225,
+          0.27871690404967553,
+          0.23451828975380742
+        ],
+        "position_rmse_all_deg": 1.1215511453816143
+      }
+    },
+    {
+      "delay_ms": 2.0,
+      "torque_response_ms": 4.0,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.504387591339334,
+          1.1450780104736016,
+          0.35040578546997253
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24038332776861415,
+          0.27944171122010947,
+          0.24530686088489753
+        ],
+        "position_rmse_all_deg": 1.110130606360767
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5706324342546514,
+          1.1739425717507723,
+          0.3550569199559849
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24214345991256703,
+          0.28090749379750435,
+          0.237831412625797
+        ],
+        "position_rmse_all_deg": 1.150520580970507
+      }
+    },
+    {
+      "delay_ms": 4.0,
+      "torque_response_ms": 4.0,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.546833805981191,
+          1.2090888183071276,
+          0.38895516926179413
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24283330972055805,
+          0.2790474223611395,
+          0.24773855796620434
+        ],
+        "position_rmse_all_deg": 1.1555484581757491
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.617304469085439,
+          1.2497881304121563,
+          0.4022948105126592
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24476227516056978,
+          0.2806600663881026,
+          0.24042410228743377
+        ],
+        "position_rmse_all_deg": 1.202703237323913
+      }
+    },
+    {
+      "delay_ms": 9.437708,
+      "torque_response_ms": 1.826833,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.6380876217423288,
+          1.3816502756183198,
+          0.5120415198526224
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2432233807180252,
+          0.2746337036404146,
+          0.2500755193343973
+        ],
+        "position_rmse_all_deg": 1.27206853309542
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.7257668354320184,
+          1.4715564760191489,
+          0.5630906403554476
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24587881679796364,
+          0.2752051700919073,
+          0.24351306997441374
+        ],
+        "position_rmse_all_deg": 1.3491751432692554
+      }
+    },
+    {
+      "delay_ms": 1.437708,
+      "torque_response_ms": 9.826833,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.495469947935778,
+          1.142477059640357,
+          0.3368513670572472
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.26561743396771537,
+          0.31552302302386814,
+          0.2582863655623854
+        ],
+        "position_rmse_all_deg": 1.103804487590058
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5607090119038947,
+          1.167575888331702,
+          0.33962943943302154
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2679928655827698,
+          0.3211004683094297,
+          0.24984828444719
+        ],
+        "position_rmse_all_deg": 1.142277583161697
+      }
+    },
+    {
+      "delay_ms": 13.437708,
+      "torque_response_ms": 5.826833,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.7407705593173493,
+          1.5827708177346578,
+          0.6467267575173605
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2602791113525164,
+          0.29017341920686807,
+          0.2624360415154847
+        ],
+        "position_rmse_all_deg": 1.4087466179252384
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.836921040937559,
+          1.71229278218963,
+          0.7260500337415063
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2628898245511471,
+          0.2926173061281042,
+          0.2555784736925498
+        ],
+        "position_rmse_all_deg": 1.509235362037553
+      }
+    },
+    {
+      "delay_ms": 5.437708,
+      "torque_response_ms": 3.160167,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.5556617564198056,
+          1.2237347603566895,
+          0.3996527989742613
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24126489806138995,
+          0.27577633260287554,
+          0.24599353127504783
+        ],
+        "position_rmse_all_deg": 1.1658091072756238
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.6328567480034895,
+          1.2767851980670066,
+          0.42268111462249064
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2434055166512714,
+          0.27558430013135393,
+          0.2386242771560138
+        ],
+        "position_rmse_all_deg": 1.221346378136583
+      }
+    },
+    {
+      "delay_ms": 11.437708,
+      "torque_response_ms": 11.160167,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.7154946894225245,
+          1.5072471327360764,
+          0.5860775204159419
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2876649801694681,
+          0.33375790790905324,
+          0.27705190394059054
+        ],
+        "position_rmse_all_deg": 1.3611518172139978
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.8068228174254122,
+          1.620565146662928,
+          0.6488439423431472
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2931012500677115,
+          0.34577942132548223,
+          0.2708611971786868
+        ],
+        "position_rmse_all_deg": 1.4504985981451504
+      }
+    },
+    {
+      "delay_ms": 3.437708,
+      "torque_response_ms": 7.160167,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.5282866267157018,
+          1.1788002666137118,
+          0.3600490283010816
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.25302821411450216,
+          0.29252517496339986,
+          0.25161552759034167
+        ],
+        "position_rmse_all_deg": 1.1335586126217985
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5975972329448056,
+          1.2133847907156583,
+          0.37074514486650895
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2545268242022872,
+          0.29329719753553535,
+          0.24297292068716395
+        ],
+        "position_rmse_all_deg": 1.1778612724616697
+      }
+    },
+    {
+      "delay_ms": 15.437708,
+      "torque_response_ms": 0.4935,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.7680837057900585,
+          1.6718697226661896,
+          0.7163208645429735
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24926817298748857,
+          0.28039189820572186,
+          0.25909624492575867
+        ],
+        "position_rmse_all_deg": 1.4645117435773398
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.8734057192346314,
+          1.8272734154370893,
+          0.81236930443945
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2527070925534845,
+          0.28318363841752486,
+          0.2539282935086627
+        ],
+        "position_rmse_all_deg": 1.582036768474908
+      }
+    },
+    {
+      "delay_ms": 7.437708,
+      "torque_response_ms": 8.4935,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.6197972012714799,
+          1.3259256406954556,
+          0.45637320298663003
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.26469592499275724,
+          0.3020093590441859,
+          0.2605954701839213
+        ],
+        "position_rmse_all_deg": 1.2369449298311344
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.697578822496573,
+          1.3920334099423035,
+          0.49115338441349293
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.26665332460109853,
+          0.3048435562997874,
+          0.25235225474474743
+        ],
+        "position_rmse_all_deg": 1.298815167759354
+      }
+    },
+    {
+      "delay_ms": 8.437708,
+      "torque_response_ms": 4.4935,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.6469345784927276,
+          1.390336480108338,
+          0.5127954697731082
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.25026261274545053,
+          0.28107459910738497,
+          0.253630396734329
+        ],
+        "position_rmse_all_deg": 1.2791127429556894
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.7330368964284073,
+          1.4782695704691942,
+          0.5629934529861833
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.25264802649873896,
+          0.28196405836537186,
+          0.24640564252932712
+        ],
+        "position_rmse_all_deg": 1.3547028500084053
+      }
+    },
+    {
+      "delay_ms": 0.437708,
+      "torque_response_ms": 1.382389,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.4658384995312976,
+          1.0926875006533574,
+          0.3283449751510403
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2321912376907259,
+          0.2730753743246603,
+          0.2390760811158907
+        ],
+        "position_rmse_all_deg": 1.072451848724716
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5353656996858238,
+          1.1229795391834911,
+          0.3333377871239972
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.23406856924893688,
+          0.2722732463589937,
+          0.23175094997559365
+        ],
+        "position_rmse_all_deg": 1.1149805614929242
+      }
+    },
+    {
+      "delay_ms": 12.437708,
+      "torque_response_ms": 9.382389,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.7553402025894833,
+          1.59509685976855,
+          0.6498346389539769
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.27754857736679284,
+          0.31388991420543666,
+          0.272176314406815
+        ],
+        "position_rmse_all_deg": 1.4198401643441916
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.849743001478214,
+          1.7252565015946866,
+          0.7280951432371157
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.28030393364357803,
+          0.320059103626368,
+          0.265118975515727
+        ],
+        "position_rmse_all_deg": 1.519669010609201
+      }
+    },
+    {
+      "delay_ms": 4.437708,
+      "torque_response_ms": 5.382389,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.5635839541517051,
+          1.2338921838430963,
+          0.4007036657367263
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24813198193493005,
+          0.2829592320443182,
+          0.2497537773551153
+        ],
+        "position_rmse_all_deg": 1.1730086857826496
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.6390214940432415,
+          1.284710704022753,
+          0.4230307881019171
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2499958401498638,
+          0.2831580080237344,
+          0.24174823925550748
+        ],
+        "position_rmse_all_deg": 1.2268969120846442
+      }
+    },
+    {
+      "delay_ms": 10.437708,
+      "torque_response_ms": 2.715722,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.6847241045692354,
+          1.475944578814467,
+          0.5770174495611524
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24797164246418618,
+          0.27807336988990144,
+          0.2541589021679799
+        ],
+        "position_rmse_all_deg": 1.3353722134479313
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.7773251302758495,
+          1.5857548785112925,
+          0.6423488709559818
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2507399096206054,
+          0.2793587394588959,
+          0.24769739979302596
+        ],
+        "position_rmse_all_deg": 1.4243261828493796
+      }
+    },
+    {
+      "delay_ms": 2.437708,
+      "torque_response_ms": 10.715722,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.5397142071418792,
+          1.1992107633331814,
+          0.3671872483127418
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2743491704702733,
+          0.32531080460890804,
+          0.2645406543292857
+        ],
+        "position_rmse_all_deg": 1.1465386706506648
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.6103415023666585,
+          1.237772294024999,
+          0.37607562629477476
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2782011223276525,
+          0.3342723232291942,
+          0.25654980617997725
+        ],
+        "position_rmse_all_deg": 1.192576046882465
+      }
+    },
+    {
+      "delay_ms": 14.437708,
+      "torque_response_ms": 6.715722,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.789368935705265,
+          1.6861202321503213,
+          0.7178551257360186
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.26659768342862117,
+          0.2971884615454657,
+          0.2677463424760206
+        ],
+        "position_rmse_all_deg": 1.478756077122381
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.8905184963251729,
+          1.8376837632662606,
+          0.811562591423693
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.26924200267195403,
+          0.3006868664379909,
+          0.2610190199612334
+        ],
+        "position_rmse_all_deg": 1.5926681636505848
+      }
+    },
+    {
+      "delay_ms": 6.437708,
+      "torque_response_ms": 0.049055,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.591521220333892,
+          1.2930224496093192,
+          0.4517994902480766
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2381878943583461,
+          0.27155995562455976,
+          0.2461574956257094
+        ],
+        "position_rmse_all_deg": 1.2122939177932042
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.6745898456601638,
+          1.3648739406687174,
+          0.4890609591835853
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24078382607930027,
+          0.2715412393018175,
+          0.2395749406526196
+        ],
+        "position_rmse_all_deg": 1.278842268994663
+      }
+    },
+    {
+      "delay_ms": 9.937708,
+      "torque_response_ms": 8.049055,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.6769648049685746,
+          1.4385981930990392,
+          0.5392224108689234
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.26660723444034884,
+          0.30349195233553716,
+          0.26459001968431795
+        ],
+        "position_rmse_all_deg": 1.3130799070219608
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.7589951866327587,
+          1.5267686048542288,
+          0.5888683774317495
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2683581467181259,
+          0.3070434436314654,
+          0.2579561759979639
+        ],
+        "position_rmse_all_deg": 1.3870655362196413
+      }
+    },
+    {
+      "delay_ms": 1.937708,
+      "torque_response_ms": 4.049055,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.4892132267703388,
+          1.1255588295866117,
+          0.3401283252482731
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24038176374857725,
+          0.28150109947480695,
+          0.24472381781623892
+        ],
+        "position_rmse_all_deg": 1.0954947118820038
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.5554069990379453,
+          1.1528253533601638,
+          0.3445045285037114
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.24197096751856648,
+          0.2819883714221872,
+          0.23717579065374123
+        ],
+        "position_rmse_all_deg": 1.1353385101906506
+      }
+    },
+    {
+      "delay_ms": 13.937708,
+      "torque_response_ms": 2.271278,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.7437314800464805,
+          1.6096213516256177,
+          0.6711335456013351
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2512337039289073,
+          0.28290196537214873,
+          0.25923056028004154
+        ],
+        "position_rmse_all_deg": 1.4238329263114158
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.8407860777571132,
+          1.743197125747646,
+          0.7514641385241745
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.25404377404175965,
+          0.28571886008010405,
+          0.2535588198889086
+        ],
+        "position_rmse_all_deg": 1.5266442452611708
+      }
+    },
+    {
+      "delay_ms": 5.937708,
+      "torque_response_ms": 10.271278,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.5968718983979542,
+          1.2872519945541812,
+          0.4268429061615925
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2754428027459172,
+          0.32387613050845976,
+          0.26761108815660956
+        ],
+        "position_rmse_all_deg": 1.2095746392730073
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.6693736796900043,
+          1.340761105043736,
+          0.4481353689740093
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2776913390381349,
+          0.33159107241716046,
+          0.2611975862511016
+        ],
+        "position_rmse_all_deg": 1.2629692701679003
+      }
+    },
+    {
+      "delay_ms": 11.937708,
+      "torque_response_ms": 6.271278,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.7139416201944626,
+          1.5234342129226357,
+          0.6036855817857272
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.26097536434679214,
+          0.29386446260087246,
+          0.26281219118202453
+        ],
+        "position_rmse_all_deg": 1.369048813372993
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.802675317856983,
+          1.6329209076746367,
+          0.6683187896458547
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2631331986818337,
+          0.2967168536962716,
+          0.25635048950228645
+        ],
+        "position_rmse_all_deg": 1.456333180391245
+      }
+    },
+    {
+      "delay_ms": 3.937708,
+      "torque_response_ms": 3.604611,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.5298995986139394,
+          1.1830687260843953,
+          0.3731756606790244
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2414811151179233,
+          0.2794748869582667,
+          0.24632551510747383
+        ],
+        "position_rmse_all_deg": 1.1371755165322652
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.6004797561509505,
+          1.2217518816343595,
+          0.38521036739159864
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.2432688507249643,
+          0.2799953685321612,
+          0.2389730890184021
+        ],
+        "position_rmse_all_deg": 1.1835821527988772
+      }
+    },
+    {
+      "delay_ms": 15.937708,
+      "torque_response_ms": 11.604611,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.8225011448766415,
+          1.7402864323217557,
+          0.7515271452949717
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.29900276922731023,
+          0.3506556334812585,
+          0.28886430659011825
+        ],
+        "position_rmse_all_deg": 1.5182117045738455
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.9240165260827062,
+          1.9018117772498333,
+          0.8442890059917398
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.304723458245035,
+          0.36587462953766625,
+          0.2856925521520218
+        ],
+        "position_rmse_all_deg": 1.6362102100447502
+      }
+    },
+    {
+      "delay_ms": 7.937708,
+      "torque_response_ms": 7.604611,
+      "fit": {
+        "joint_position_rmse_deg": [
+          1.6312792344119236,
+          1.351216069286251,
+          0.47728326766020873
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.261754072834492,
+          0.2991318055143302,
+          0.26045111860673814
+        ],
+        "position_rmse_all_deg": 1.2536155875585553
+      },
+      "holdout": {
+        "joint_position_rmse_deg": [
+          1.7083297994510898,
+          1.419549351986516,
+          0.5129174811031156
+        ],
+        "joint_velocity_rmse_rad_s": [
+          0.26336795010878006,
+          0.3017919721410929,
+          0.2534358305388661
+        ],
+        "position_rmse_all_deg": 1.3161301112021695
+      }
+    }
+  ]
+}

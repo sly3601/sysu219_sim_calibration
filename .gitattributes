@@ -1,0 +1,5 @@
+data/*.csv -text
+data/*.json text eol=lf
+verification/*.json -text
+*.py text eol=lf
+*.urdf -text

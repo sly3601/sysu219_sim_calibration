@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="sysu219_fixed_base_fl">
+  <!-- Physics-only derivative of sly3601/219_ws 1a730c8a archived robot_description.urdf, Apache-2.0. -->
+  <!-- The trunk is fixed by the simulator. Its other leg branches had no independent motion in this recording. -->
+  <link name="trunk">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0083979 0.00014075 -0.003899" />
+      <mass value="22.8908" />
+      <inertia ixx="0.152098" ixy="0.00017484" ixz="-0.000152839" iyy="0.327548" iyz="-9.548e-06" izz="0.378628" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <box size="0.8575 0.32 0.23" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="FL_hip">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0081895 -0.0059007 6.4549e-05" />
+      <mass value="1.619802" />
+      <inertia ixx="0.001377265" ixy="-1.51283e-05" ixz="2.02066e-07" iyy="0.00288039" iyz="-1.21916e-05" izz="0.001819237" />
+    </inertial>
+    <visual>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.042 0" />
+      <geometry>
+        <cylinder length="0.2075" radius="0.0645" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="FL_hip_rotor">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0" />
+      <mass value="0.092882" />
+      <inertia ixx="0.00011672" ixy="0.0" ixz="0.0" iyy="6.2249e-05" iyz="0.0" izz="6.2249e-05" />
+    </inertial>
+  </link>
+  <link name="FL_thigh">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.022476 -0.020306 -0.053334" />
+      <mass value="2.056974" />
+      <inertia ixx="0.007582" ixy="4.27143e-05" ixz="0.002828939" iyy="0.010444544" iyz="-0.000102662" izz="0.00316248" />
+    </inertial>
+    <visual>
+      <origin rpy="0 1.5707963267948966 0" xyz="0 0 -0.14175" />
+      <geometry>
+        <box size="0.2835 0.0245 0.034" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="FL_thigh_rotor">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0" />
+      <mass value="0.092882" />
+      <inertia ixx="6.2249e-05" ixy="0.0" ixz="0.0" iyy="0.00011672" iyz="0.0" izz="6.2249e-05" />
+    </inertial>
+  </link>
+  <link name="FL_calf">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.011177 2.257e-05 -0.15282" />
+      <mass value="0.384261" />
+      <inertia ixx="0.003018669" ixy="-1.31225e-07" ixz="0.000144948" iyy="0.003062293" iyz="4.2611e-07" izz="8.58732e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 1.5707963267948966 0" xyz="0 0 -0.14175" />
+      <geometry>
+        <box size="0.2835 0.016 0.016" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="FL_calf_rotor">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0" />
+      <mass value="0.092882" />
+      <inertia ixx="6.2249e-05" ixy="0.0" ixz="0.0" iyy="0.00011672" iyz="0.0" izz="6.2249e-05" />
+    </inertial>
+  </link>
+  <link name="FL_foot">
+    <inertial>
+      <mass value="0.062617" />
+      <inertia ixx="1.0018720000000001e-05" ixy="0.0" ixz="0.0" iyy="1.0018720000000001e-05" iyz="0.0" izz="1.0018720000000001e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="FL_hip_joint" type="revolute">
+    <origin rpy="0 0 0" xyz="0.34525 0.094 0" />
+    <parent link="trunk" />
+    <child link="FL_hip" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0.1" friction="0.1" />
+    <limit effort="100.0" lower="-0.863" upper="0.863" velocity="30.1" />
+  </joint>
+  <joint name="FL_hip_rotor_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.21525 0.094 0" />
+    <parent link="trunk" />
+    <child link="FL_hip_rotor" />
+  </joint>
+  <joint name="FL_thigh_joint" type="revolute">
+    <origin rpy="0 0 0" xyz="0 0.1243 0" />
+    <parent link="FL_hip" />
+    <child link="FL_thigh" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.1" friction="0.1" />
+    <limit effort="100.0" lower="-2.1" upper="4.501" velocity="30.1" />
+  </joint>
+  <joint name="FL_thigh_rotor_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 -0.03675 0" />
+    <parent link="FL_hip" />
+    <child link="FL_thigh_rotor" />
+  </joint>
+  <joint name="FL_calf_joint" type="revolute">
+    <origin rpy="0 0 0" xyz="0 0 -0.2835" />
+    <parent link="FL_thigh" />
+    <child link="FL_calf" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.1" friction="0.1" />
+    <limit effort="100.0" lower="-2.818" upper="-0.888" velocity="20.06" />
+  </joint>
+  <joint name="FL_calf_rotor_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 -0.06055 0" />
+    <parent link="FL_thigh" />
+    <child link="FL_calf_rotor" />
+  </joint>
+  <joint name="FL_foot_fixed" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 -0.2835" />
+    <parent link="FL_calf" />
+    <child link="FL_foot" />
+  </joint>
+</robot>
