@@ -2,6 +2,7 @@
 # See 219_ws/src/quadruped_ros2_control-humble/LICENSE (Apache-2.0).
 import os
 from pathlib import Path
+from tempfile import TemporaryFile
 
 import xacro
 from ament_index_python.packages import get_package_prefix, get_package_share_directory
@@ -36,7 +37,36 @@ def cpu_monitor_actions():
     )]
 
 
+def prepare_suspending_log_root():
+    project = Path(__file__).resolve().parents[1]
+    workspace_install = (project / "219_ws" / "install").resolve()
+    prefix = Path(get_package_prefix("sysu219_guide_controller")).resolve()
+    if not prefix.is_relative_to(workspace_install):
+        raise RuntimeError(
+            "当前控制器不在本工程的 219_ws/install。请在新终端加载本工程的安装环境后再启动真机。"
+        )
+
+    controller_library = prefix / "lib" / "sysu219_guide_controller" / "libsysu219_guide_controller.so"
+    try:
+        current_logger = b"SYSU219_SUSPENDING_LOG_ROOT" in controller_library.read_bytes()
+    except OSError as exc:
+        raise RuntimeError(f"无法读取控制器库 {controller_library}，请重新构建本工程的控制器包。") from exc
+    if not current_logger:
+        raise RuntimeError("当前控制器库没有项目内日志功能。请按 README 重新构建 sysu219_guide_controller。")
+
+    log_root = project / "data" / "ground_trials"
+    try:
+        log_root.mkdir(parents=True, exist_ok=True)
+        with TemporaryFile(dir=log_root) as probe:
+            probe.write(b"ready")
+            probe.flush()
+    except OSError as exc:
+        raise RuntimeError(f"真机日志目录不可写：{log_root}（{exc}）") from exc
+    return log_root
+
+
 def launch_setup(context, *args, **kwargs):
+    log_root = prepare_suspending_log_root()
     package_description = context.launch_configurations['pkg_description']
     pkg_path = os.path.join(get_package_share_directory(package_description))
 
@@ -85,6 +115,7 @@ def launch_setup(context, *args, **kwargs):
         package="controller_manager",
         executable="ros2_control_node",
         parameters=[robot_controllers, rl_policy_config],
+        additional_env={"SYSU219_SUSPENDING_LOG_ROOT": str(log_root)},
         remappings=[
             ("~/robot_description", "/robot_description"),
         ],
@@ -112,6 +143,7 @@ def launch_setup(context, *args, **kwargs):
     )
 
     return [
+        LogInfo(msg=f"5 号真机日志保存目录：{log_root}"),
         robot_state_publisher,
         controller_manager,
         joint_state_publisher,

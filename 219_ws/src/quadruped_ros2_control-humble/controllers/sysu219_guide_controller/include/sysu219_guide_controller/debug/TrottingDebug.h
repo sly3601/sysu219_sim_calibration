@@ -11,6 +11,9 @@
 #include <array>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
+#include <ctime>
+#include <filesystem>
 #include <fstream>
 #include <iomanip>
 #include <thread>
@@ -527,7 +530,8 @@ private:
         const bool suspending = kind_ == RunKind::Suspending;
         const auto logger = rclcpp::get_logger(suspending ? "SuspendingDebug" : "TrottingDebug");
         const char* log_prefix = suspending ? "SUSPENDING_DEBUG" : "TROT_DEBUG";
-        const char* file_prefix = suspending ? "/tmp/suspending_run_" : "/tmp/trotting_run_";
+        const char* file_prefix = suspending ? "suspending_run_" : "trotting_run_";
+        const char* workspace_log_root = suspending ? std::getenv("SYSU219_SUSPENDING_LOG_ROOT") : nullptr;
         const char* run_format = suspending ? "sysu219_suspending_run_v1" : "sysu219_trotting_run_v1";
         std::ofstream out;
         std::string prefix, csv_path;
@@ -566,14 +570,38 @@ private:
                     revision = -1.0;
                     chunk = 0;
                     io_errors = 0;
-                    prefix = file_prefix + std::to_string(getpid()) + "_" +
-                        std::to_string(static_cast<long long>(f.meta[SYSTEM_S] * 1e6)) + "_run" +
+                    prefix.clear();
+                    const auto stamp_us = static_cast<long long>(f.meta[SYSTEM_S] * 1e6);
+                    const std::string run_name = file_prefix + std::to_string(getpid()) + "_" +
+                        std::to_string(stamp_us) + "_run" +
                         std::to_string(static_cast<unsigned long long>(current_run));
+                    if (workspace_log_root && *workspace_log_root && f.meta[USE_SIM_TIME] == 0.0) {
+                        const auto wall_time = static_cast<std::time_t>(stamp_us / 1000000);
+                        std::tm local_time{};
+                        char stamp[24]{};
+                        const bool has_date = ::localtime_r(&wall_time, &local_time) &&
+                            std::strftime(stamp, sizeof(stamp), "%Y-%m-%d_%H-%M-%S", &local_time);
+                        const std::string folder_name = has_date ? std::string(stamp) + "_" + run_name : run_name;
+                        const auto folder = std::filesystem::path(workspace_log_root) / folder_name;
+                        if (!std::filesystem::create_directories(folder)) {
+                            throw std::runtime_error("运行目录已存在：" + folder.string());
+                        }
+                        prefix = (folder / run_name).string();
+                        RCLCPP_INFO(logger, "[%s] recording_dir=%s", log_prefix, folder.c_str());
+                    } else {
+                        prefix = "/tmp/" + run_name;
+                    }
                     manifest(f, false);
                 }
+                if (prefix.empty()) continue;
                 if (f.end_of_run) {
                     close();
                     manifest(f, true);
+                    if (workspace_log_root && *workspace_log_root && f.meta[USE_SIM_TIME] == 0.0) {
+                        const auto folder = std::filesystem::path(prefix).parent_path();
+                        RCLCPP_INFO(logger, "[%s] completed_dir=%s io_errors=%zu",
+                            log_prefix, folder.c_str(), io_errors);
+                    }
                     continue;
                 }
                 if (revision != f.meta[PARAM_REVISION]) {

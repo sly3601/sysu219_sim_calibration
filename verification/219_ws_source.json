@@ -9,6 +9,13 @@
     "100755": 176
   },
   "git_blob_validation": "Each extracted file was compared to the complete pinned upstream tree.",
+  "local_overlays": [
+    {
+      "path": "219_ws/src/quadruped_ros2_control-humble/controllers/sysu219_guide_controller/include/sysu219_guide_controller/debug/TrottingDebug.h",
+      "scope": "Diagnostic writer output directory and completion messages for hardware Suspending runs.",
+      "upstream_git_blob": "51304440c1baef59568403e29d7e7439e7d2e229"
+    }
+  ],
   "executables": [
     "install_env.sh",
     "src/quadruped_ros2_control-humble/.clang-tidy",

@@ -45,7 +45,7 @@ Windows 的 RTX 4060 Ti 跑完 33 组候选。每组回放 3 段联合动作和 
 独立验证差约 0.008°。在这批悬空数据和搜索范围内，增加额外延迟没有改善跟踪。0 ms 响应是模型搜索的边界值，这个小幅差异不足以确定真机电机响应时间。公开的[本机验证报告](verification/fixed_base_fit.json)包含全部候选和分关节误差。
 ## 落地 MPC 采样
 
-`collect_suspending.py` 从原版 219_ws 的 5 号 `suspending` 日志提取一轮完整采集，将原始 CSV 和实际参数快照归档到本仓库的 `data/ground_trials/`。运行流程和采样字段见[真机采集说明](data/ground_trials/README.md)。
+真机 5 号 `suspending` 每次运行自动在本仓库的 `data/ground_trials/` 创建独立目录，直接保存 CSV 和实际生效的 Q/R/S 快照。运行流程和采样字段见[真机采集说明](data/ground_trials/README.md)。
 
 ### 只部署这个新工程
 
@@ -92,6 +92,19 @@ colcon build \
 
 上游有一个 OCS2 示例的 XML 声明会触发清单解析提示。`ocs2_legged_robot` 示例不在上面两套构建的依赖链中。
 
+### 已能运行的主机只重建记录器所在包
+
+同步本次改动后，从本工程根目录进入内置工作区。已有完整构建的主机只需更新这一个包。
+
+```bash
+source /opt/ros/humble/setup.bash
+cd ./219_ws
+colcon build \
+  --base-paths src \
+  --packages-select sysu219_guide_controller \
+  --symlink-install \
+  --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_GAZEBO_PHYSICS_DEBUG=ON
+```
 ### 每次真机测试前先在 Gazebo 预演
 
 终端一启动 Gazebo。
@@ -116,7 +129,7 @@ Gazebo 只做预演，原程序若在 `/tmp` 写出仿真诊断日志，留在�
 
 ### 启动真机并归档
 
-终端一加载内置工作区环境，使用新工程的真机启动入口。该入口沿用原版硬件配置、控制器和启动顺序，只改了 RViz 的启动方式，让它继承当前终端的 ROS 环境。
+终端一加载内置工作区环境，使用新工程的真机启动入口。该入口沿用原版硬件配置和控制器启动顺序，并设置项目内的日志目录。启动前会核对控制器库版本，避免用旧版记录器重测。
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -132,7 +145,7 @@ source ./219_ws/install/setup.bash
 ros2 run keyboard_input keyboard_input
 ```
 
-按原流程站稳后进入 5 号，完成踏步和行走，再回到固定站立等待日志落盘。随后从本工程根目录按[真机采集说明](data/ground_trials/README.md)归档。
+按原流程站稳后进入 5 号，完成踏步和行走，再按 `2` 回到固定站立。终端打印 `completed_dir=...` 后，直接打包这一轮目录，见[真机采集说明](data/ground_trials/README.md)。
 ## 来源和许可
 
 机械参数和参考数据源自公开的 219_ws 归档。许可取自该工程的 quadruped ROS 2 control 包。见 [LICENSE](LICENSE)。
