@@ -46,6 +46,85 @@ Windows 的 RTX 4060 Ti 跑完 33 组候选。每组回放 3 段联合动作和 
 ## 落地 MPC 采样
 
 `collect_suspending.py` 从原版 219_ws 的 5 号 `suspending` 日志提取一轮完整采集，将原始 CSV 和实际参数快照归档到本仓库的 `data/ground_trials/`。运行流程和采样字段见[真机采集说明](data/ground_trials/README.md)。
+
+### 构建 219_ws
+
+在 Ubuntu 的完整 `~/219_ws` 工程中执行。下面是原版 README 的两套构建命令，按机器算力选一套。两套构建都包含 Gazebo、真机和键盘控制所需的包。[219_ws 原版构建说明](https://github.com/sly3601/219_ws/blob/1a730c8a147fc08a91d95488110fb0d0a996d99e/readme.md#L77-L119)
+
+**算力充足的主机**
+
+```bash
+source /opt/ros/humble/setup.bash
+cd ~/219_ws
+colcon build \
+  --packages-up-to ocs2_core leg_pd_controller sysu219_guide_controller sysu219_description keyboard_input hardware_sysu219 tools \
+  --symlink-install \
+  --event-handlers console_direct+ \
+  --continue-on-error \
+  --cmake-args -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${HOME}/219_ws/install"
+```
+
+**算力较弱的主机，单线程顺序编译**
+
+```bash
+source /opt/ros/humble/setup.bash
+cd ~/219_ws
+MAKEFLAGS="-j1 -l1" CMAKE_BUILD_PARALLEL_LEVEL=1 \
+colcon build \
+  --executor sequential \
+  --packages-up-to ocs2_core leg_pd_controller sysu219_guide_controller \
+    sysu219_description keyboard_input hardware_sysu219 tools \
+  --symlink-install \
+  --event-handlers console_direct+ \
+  --continue-on-error \
+  --cmake-args \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX="${HOME}/219_ws/install"
+```
+
+### 每次真机测试前先在 Gazebo 预演
+
+终端一启动 Gazebo。
+
+```bash
+source /opt/ros/humble/setup.bash
+cd ~/219_ws
+source install/setup.bash
+ros2 launch sysu219_guide_controller gazebo.launch.py
+```
+
+终端二启动原键盘控制，按平时的流程进入 5 号，检查站立、原地踏步和短距离行走。
+
+```bash
+source /opt/ros/humble/setup.bash
+cd ~/219_ws
+source install/setup.bash
+ros2 run keyboard_input keyboard_input
+```
+
+Gazebo 这一步只看动作。原程序若在 `/tmp` 写出诊断日志，预演时留在原处，跳过归档。确认动作后结束 Gazebo 和这次的键盘节点，再切到真机。
+
+### 启动真机并归档
+
+终端一启动真机。
+
+```bash
+source /opt/ros/humble/setup.bash
+cd ~/219_ws
+source install/setup.bash
+ros2 launch sysu219_guide_controller robot_hardware.launch.py
+```
+
+终端二用与 Gazebo 相同的环境和键盘启动命令。
+
+```bash
+source /opt/ros/humble/setup.bash
+cd ~/219_ws
+source install/setup.bash
+ros2 run keyboard_input keyboard_input
+```
+
+按原流程站稳后进入 5 号，完成踏步和行走，再回到固定站立等待日志落盘。随后在独立标定工程根目录执行[真机采集说明](data/ground_trials/README.md)中的归档命令。
 ## 来源和许可
 
 机械参数和参考数据源自公开的 219_ws 归档。许可取自该工程的 quadruped ROS 2 control 包。见 [LICENSE](LICENSE)。
