@@ -6,9 +6,12 @@ import gzip
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
+import signal
+import time
 from tempfile import TemporaryDirectory
 
 
@@ -278,6 +281,44 @@ def list_runs(source):
         print(f"No suspending run manifests in {source}")
 
 
+def follow_runs(source, pid, since_us):
+    """Archive only completed runs from the original controller that launched us."""
+    handled = set()
+    stopped_at = None
+
+    def stop(_signum, _frame):
+        nonlocal stopped_at
+        if stopped_at is None:
+            stopped_at = time.monotonic()
+
+    signal.signal(signal.SIGINT, stop)
+    signal.signal(signal.SIGTERM, stop)
+    while stopped_at is None or time.monotonic() - stopped_at < 2.0:
+        for path in sorted(source.glob(f"suspending_run_{pid}_*_run*.json")):
+            run = RUN_ID.fullmatch(path.stem)
+            if run is None or int(run.group(2)) < since_us or path.stem in handled:
+                continue
+            try:
+                closed = load_json(path).get("complete") is True
+            except (OSError, ValueError):
+                continue  # The original background writer may be replacing the manifest.
+            if not closed:
+                continue
+            handled.add(path.stem)
+            try:
+                folder, _, _ = collect_run(source, path.stem)
+                print(f"[SUSPENDING_DEBUG] completed_dir={folder}", flush=True)
+            except (OSError, ValueError, csv.Error) as exc:
+                print(f"[SUSPENDING_DEBUG] 归档失败，原始日志仍在 {source}：{exc}", flush=True)
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            stop(None, None)
+        except PermissionError:
+            pass
+        time.sleep(0.5)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("/tmp"),
@@ -285,12 +326,18 @@ def main():
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--list", action="store_true", help="List exact run IDs and status")
     action.add_argument("--run", help="Exact run ID printed by --list")
+    action.add_argument("--follow-pid", type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--since-us", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.follow_pid is not None and (args.follow_pid <= 0 or args.since_us is None or args.since_us <= 0):
+        parser.error("--follow-pid and --since-us must be positive integers")
     try:
         if not args.source.is_dir():
             raise ValueError(f"Log directory does not exist: {args.source}")
         if args.list:
             list_runs(args.source)
+        elif args.follow_pid is not None:
+            follow_runs(args.source, args.follow_pid, args.since_us)
         else:
             path, stats, created = collect_run(args.source, args.run)
             print(f"{'Archived' if created else 'Already verified'} {stats['samples']} samples to {path}")

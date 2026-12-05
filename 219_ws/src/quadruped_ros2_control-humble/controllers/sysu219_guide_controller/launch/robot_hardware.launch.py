@@ -1,4 +1,6 @@
 import os
+import sys
+import time
 from pathlib import Path
 
 import xacro
@@ -12,7 +14,7 @@ from launch.actions import (
     LogInfo,
     ExecuteProcess
 )
-from launch.event_handlers import OnProcessExit
+from launch.event_handlers import OnProcessExit, OnProcessStart
 from launch.substitutions import PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
@@ -34,6 +36,38 @@ def cpu_monitor_actions():
     )]
 
 
+def suspending_capture_setup():
+    # Resolve the actual ROS installation independently of the terminal directory.
+    prefix = Path(get_package_prefix('sysu219_guide_controller'))
+    install = prefix if prefix.name == 'install' else prefix.parent
+    if install.name != 'install':
+        return {}, None
+    workspace = install.parent
+    project = workspace.parent if workspace.name == '219_ws' else workspace
+    collector = project / 'collect_suspending.py'
+    if not collector.is_file():
+        return {}, None
+    log_root = project / 'data' / 'ground_trials'
+    controller = prefix / 'lib' / 'sysu219_guide_controller' / 'libsysu219_guide_controller.so'
+    try:
+        direct_output = b'SYSU219_SUSPENDING_LOG_ROOT' in controller.read_bytes()
+    except OSError:
+        direct_output = False
+    if direct_output:
+        return {'SYSU219_SUSPENDING_LOG_ROOT': str(log_root)}, None
+
+    def follow(event, _context):
+        return [ExecuteProcess(
+            cmd=[sys.executable, '-B', '-u', str(collector), '--follow-pid', str(event.pid),
+                 '--since-us', str(since_us)],
+            name='suspending_capture',
+            output='screen',
+        )]
+
+    since_us = time.time_ns() // 1000
+    return {}, follow
+
+
 def launch_setup(context, *args, **kwargs):
     package_description = context.launch_configurations['pkg_description']
     pkg_path = os.path.join(get_package_share_directory(package_description))
@@ -52,18 +86,12 @@ def launch_setup(context, *args, **kwargs):
 
     rviz_config_file = os.path.join(get_package_share_directory(package_description), "config", "visualize_urdf.rviz")
 
-    # ========== 核心修复：保留原有环境+仅追加必要路径，不覆盖 ==========
+    # 继承启动终端加载好的 ROS overlay，适配内置及独立工作区。
     rviz = ExecuteProcess(
-        # 1. 先加载ROS2环境 2. 强制用系统libpthread 3. 启动RViz（保留所有原有环境变量）
-        cmd=[
-            'bash', '-c',
-            f'source /opt/ros/humble/setup.bash && source ~/219_ws/install/setup.bash && '
-            f'LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libpthread.so.0 '
-            f'rviz2 -d {rviz_config_file} --ros-args -r __node:=rviz_ocs2'
-        ],
+        cmd=['rviz2', '-d', rviz_config_file, '--ros-args', '-r', '__node:=rviz_ocs2'],
         output='screen',
-        # 保留原有LD_LIBRARY_PATH，仅追加缺失的路径（关键：不覆盖！）
         additional_env={
+            'LD_PRELOAD': '/usr/lib/x86_64-linux-gnu/libpthread.so.0',
             'LD_LIBRARY_PATH': f"{os.environ.get('LD_LIBRARY_PATH', '')}:/usr/lib/x86_64-linux-gnu:/opt/ros/humble/lib",
             'QT_QPA_PLATFORM': 'xcb'
         }
@@ -85,6 +113,7 @@ def launch_setup(context, *args, **kwargs):
         ],
     )
 
+    log_env, fallback_capture = suspending_capture_setup()
     controller_manager = Node(
         package="controller_manager",
         executable="ros2_control_node",
@@ -92,6 +121,7 @@ def launch_setup(context, *args, **kwargs):
         remappings=[
             ("~/robot_description", "/robot_description"),
         ],
+        additional_env=log_env,
         output="both",
     )
 
@@ -115,8 +145,16 @@ def launch_setup(context, *args, **kwargs):
         arguments=["sysu219_guide_controller", "--controller-manager", "/controller_manager"],
     )
 
+    capture_actions = []
+    if fallback_capture is not None:
+        capture_actions.append(RegisterEventHandler(OnProcessStart(
+            target_action=controller_manager,
+            on_start=fallback_capture,
+        )))
+
     return [
         robot_state_publisher,
+        *capture_actions,
         controller_manager,
         joint_state_publisher,
         RegisterEventHandler(

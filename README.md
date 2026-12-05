@@ -92,60 +92,56 @@ colcon build \
 
 上游有一个 OCS2 示例的 XML 声明会触发清单解析提示。`ocs2_legged_robot` 示例不在上面两套构建的依赖链中。
 
-### 已能运行的主机只重建记录器所在包
+### 已经构建过
 
-同步本次改动后，从本工程根目录进入内置工作区。已有完整构建的主机只需更新这一个包。
+沿用现有的 `219_ws/build/` 和 `219_ws/install/`。这次启动和采集修正只改 Python 文件。若已按上面的 `--symlink-install` 构建，同步后原命令可以直接启动。若原来使用的是复制式安装，更新安装目录里的那一个 launch 文件即可，见本节末尾。
+
+### 两个终端先加载同一个已有环境
+
+终端 A 和终端 B 都执行下面这段。可以从新工程根目录或内部 `219_ws/` 运行。环境加载成功后再执行各自的启动命令。
 
 ```bash
-source /opt/ros/humble/setup.bash
-cd ./219_ws
-colcon build \
-  --base-paths src \
-  --packages-select sysu219_guide_controller \
-  --symlink-install \
-  --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_GAZEBO_PHYSICS_DEBUG=ON
+project_root="$(git rev-parse --show-toplevel)" && \
+if [ -f "$project_root/219_ws/install/setup.bash" ]; then
+  install_setup="$project_root/219_ws/install/setup.bash"
+else
+  install_setup="$project_root/install/setup.bash"
+fi && \
+source /opt/ros/humble/setup.bash && \
+source "$install_setup"
 ```
-### 每次真机测试前先在 Gazebo 预演
 
-终端一启动 Gazebo。
+这段命令沿用已存在的安装目录。如果两处都有旧安装，以你原来跑通那份的 `install/setup.bash` 为准。
+
+### 终端 A：先运行 Gazebo，结束后再运行真机
 
 ```bash
-source /opt/ros/humble/setup.bash
-cd ./219_ws
-source ./install/setup.bash
 ros2 launch sysu219_guide_controller gazebo.launch.py
 ```
 
-终端二启动原键盘程序，站稳后进入 5 号，检查原地踏步、起步和行走。
+预演结束后，用 `Ctrl+C` 关掉 A 的 Gazebo 和 B 的键盘，再在**终端 A**执行原来的真机命令：
 
 ```bash
-source /opt/ros/humble/setup.bash
-cd ./219_ws
-source ./install/setup.bash
+ros2 launch sysu219_guide_controller robot_hardware.launch.py
+```
+
+### 终端 B：键盘控制
+
+等 A 启动当前模式后，在**终端 B**执行：
+
+```bash
 ros2 run keyboard_input keyboard_input
 ```
+Gazebo 仅预演。真机按原操作进入 5 号，跑完按 `2` 回固定站立。终端 A 打印 `completed_dir=...` 后，打包这一轮目录。启动和归档共用本项目既有的环境与控制器，采集详情见[真机采集说明](data/ground_trials/README.md)。
 
-Gazebo 只做预演，原程序若在 `/tmp` 写出仿真诊断日志，留在原处即可。确认动作后结束 Gazebo 和本次键盘节点，再切到真机。
-
-### 启动真机并归档
-
-终端一加载内置工作区环境，使用新工程的真机启动入口。该入口沿用原版硬件配置和控制器启动顺序，并设置项目内的日志目录。启动前会核对控制器库版本，避免用旧版记录器重测。
+如果已构建的安装使用了复制式安装且仍在读取旧的 launch 文件，只需同步该 Python 文件。已有的编译产物继续使用。在 A 加载上述环境后运行一次：
 
 ```bash
-source /opt/ros/humble/setup.bash
-source ./219_ws/install/setup.bash
-ros2 launch "$PWD/launch/robot_hardware_workspace.launch.py"
+
+src="$project_root/219_ws/src/quadruped_ros2_control-humble/controllers/sysu219_guide_controller/launch/robot_hardware.launch.py" && \
+dst="$(ros2 pkg prefix --share sysu219_guide_controller)/launch/robot_hardware.launch.py" && \
+if [ ! "$src" -ef "$dst" ]; then cp -- "$src" "$dst"; fi
 ```
-
-终端二从本工程根目录启动键盘。
-
-```bash
-source /opt/ros/humble/setup.bash
-source ./219_ws/install/setup.bash
-ros2 run keyboard_input keyboard_input
-```
-
-按原流程站稳后进入 5 号，完成踏步和行走，再按 `2` 回到固定站立。终端打印 `completed_dir=...` 后，直接打包这一轮目录，见[真机采集说明](data/ground_trials/README.md)。
 ## 来源和许可
 
 机械参数和参考数据源自公开的 219_ws 归档。许可取自该工程的 quadruped ROS 2 control 包。见 [LICENSE](LICENSE)。
