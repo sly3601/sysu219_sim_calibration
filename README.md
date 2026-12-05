@@ -43,6 +43,9 @@ Windows 的 RTX 4060 Ti 跑完 33 组候选。每组回放 3 段联合动作和 
 | 按拟合段选出的候选 | 0 ms | 0 ms | 1.061° | 1.099° |
 
 独立验证差约 0.008°。在这批悬空数据和搜索范围内，增加额外延迟没有改善跟踪。0 ms 响应是模型搜索的边界值，这个小幅差异不足以确定真机电机响应时间。公开的[本机验证报告](verification/fixed_base_fit.json)包含全部候选和分关节误差。
+## 落地 MPC 采样
+
+`collect_suspending.py` 从原版 219_ws 的 5 号 `suspending` 日志提取一轮完整采集，将原始 CSV 和实际参数快照归档到本仓库的 `data/ground_trials/`。运行流程和采样字段见[真机采集说明](data/ground_trials/README.md)。
 ## 来源和许可
 
 机械参数和参考数据源自公开的 219_ws 归档。许可取自该工程的 quadruped ROS 2 control 包。见 [LICENSE](LICENSE)。
