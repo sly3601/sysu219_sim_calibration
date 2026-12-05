@@ -1,11 +1,10 @@
 # Suspending 真机数据采集
 
-用现有的 219_ws 真机程序运行 5 号 `suspending`（MPC+IK）。本工程的采集入口只在试验结束后读取原程序生成的日志，不参加 ROS 2 控制或推理。
+用本工程内置的 219_ws 真机程序运行 5 号 `suspending`（MPC+IK）。本工程的采集入口只在试验结束后读取原程序生成的日志，不参加 ROS 2 控制或推理。
 
 ## 上游原始代码
 
-`upstream/219_ws/` 是原始代码与说明的选定快照，保持上游目录和文件字节，用于核对采集字段、MPC 配置及运行入口。实际真机运行沿用已经验证的 219_ws ROS 2 安装。原始快照只供查阅。[逐文件校验清单](../../upstream/219_ws/source_manifest.json)[219_ws 原始版本](https://github.com/sly3601/219_ws/tree/1a730c8a147fc08a91d95488110fb0d0a996d99e)
-
+本工程的 [219_ws/](../../219_ws/) 包含完整上游源码。按[根 README](../../README.md)构建和启动这个内置工作区。采集工具从原版 5 号状态的日志归档，实际生效的低 Q 参数随运行快照一起保存。[源码来源清单](../../verification/219_ws_source.json)
 公开版本中的 `Csv_DebugMode` 已打开。运行中的安装应产生 `/tmp/suspending_run_<pid>_<timestamp>_run<N>.json`、`_chunk<M>.csv` 和 `_rev<R>.json`。5 号模式正常退出后，后台记录器先关闭 CSV，再把运行清单标记为 `complete: true`。[上游日志说明](https://github.com/sly3601/219_ws/blob/1a730c8a147fc08a91d95488110fb0d0a996d99e/src/quadruped_ros2_control-humble/controllers/sysu219_guide_controller/docs/TrottingDebug.md#L1-L30)
 
 ## 真机流程

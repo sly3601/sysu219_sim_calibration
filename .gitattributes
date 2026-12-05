@@ -4,4 +4,4 @@ verification/*.json -text
 *.py text eol=lf
 *.urdf -text
 
-upstream/219_ws/** -text
+219_ws/** -text

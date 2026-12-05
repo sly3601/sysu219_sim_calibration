@@ -1,6 +1,6 @@
 # SYSU219 真机到仿真标定
 
-用 219_ws 已公开的左前腿悬空日志，在 Windows 的 Isaac Sim／Isaac Lab 中回放实机指令，估计在该工况下适用的执行器修正。此次实验使用的机身、关节坐标和测试动作均来自旧记录。采数和回放是两个环节，运行本工程只会启动仿真。
+用 219_ws 已公开的左前腿悬空日志，在 Windows 的 Isaac Sim／Isaac Lab 中回放实机指令，估计在该工况下适用的执行器修正。此次实验使用的机身、关节坐标和测试动作均来自旧记录。标定脚本只在仿真中回放。真机采样使用本工程自带的 219_ws。
 
 ## 数据源
 
@@ -47,40 +47,50 @@ Windows 的 RTX 4060 Ti 跑完 33 组候选。每组回放 3 段联合动作和 
 
 `collect_suspending.py` 从原版 219_ws 的 5 号 `suspending` 日志提取一轮完整采集，将原始 CSV 和实际参数快照归档到本仓库的 `data/ground_trials/`。运行流程和采样字段见[真机采集说明](data/ground_trials/README.md)。
 
-### 构建 219_ws
+### 只部署这个新工程
 
-在 Ubuntu 的完整 `~/219_ws` 工程中执行。下面是原版 README 的两套构建命令，按机器算力选一套。两套构建都包含 Gazebo、真机和键盘控制所需的包。[219_ws 原版构建说明](https://github.com/sly3601/219_ws/blob/1a730c8a147fc08a91d95488110fb0d0a996d99e/readme.md#L77-L119)
+本工程的 [219_ws/](219_ws/) 已包含 219_ws 上游完整源码，由固定提交 `1a730c8a` 导入。[源码来源清单](verification/219_ws_source.json)
+
+真机主机只需同步本工程。下面每个代码块都从**本工程根目录**开始执行，构建、加载环境和启动使用内部的 `./219_ws`。
+
+Ubuntu 需要已安装的 ROS 2 Humble、Gazebo Classic 与 ROS 2 Control 依赖。构建当前控制器还需要串口 C++ 库和位于 `/opt/onnxruntime` 的 ONNX Runtime C++ 1.18.1。首次配置机器时，按原项目的环境安装说明准备依赖，再按下文构建。真机串口别名沿用已有的 `/dev/sysu219/ttyACM0` 至 `ttyACM4` 映射。[上游依赖安装说明](https://github.com/sly3601/219_ws/blob/1a730c8a147fc08a91d95488110fb0d0a996d99e/readme.md#L1-L74)
+
+### 构建内置 219_ws
+
+按机器算力选一种。安装结果在本工程的 `219_ws/install/`。两套命令都为 Gazebo 预演构建它需要的编码器插件。
 
 **算力充足的主机**
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd ~/219_ws
+cd ./219_ws
 colcon build \
+  --base-paths src \
   --packages-up-to ocs2_core leg_pd_controller sysu219_guide_controller sysu219_description keyboard_input hardware_sysu219 tools \
   --symlink-install \
   --event-handlers console_direct+ \
   --continue-on-error \
-  --cmake-args -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${HOME}/219_ws/install"
+  --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_GAZEBO_PHYSICS_DEBUG=ON
 ```
 
 **算力较弱的主机，单线程顺序编译**
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd ~/219_ws
+cd ./219_ws
 MAKEFLAGS="-j1 -l1" CMAKE_BUILD_PARALLEL_LEVEL=1 \
 colcon build \
+  --base-paths src \
   --executor sequential \
   --packages-up-to ocs2_core leg_pd_controller sysu219_guide_controller \
     sysu219_description keyboard_input hardware_sysu219 tools \
   --symlink-install \
   --event-handlers console_direct+ \
   --continue-on-error \
-  --cmake-args \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX="${HOME}/219_ws/install"
+  --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_GAZEBO_PHYSICS_DEBUG=ON
 ```
+
+上游有一个 OCS2 示例的 XML 声明会触发清单解析提示。`ocs2_legged_robot` 示例不在上面两套构建的依赖链中。
 
 ### 每次真机测试前先在 Gazebo 预演
 
@@ -88,43 +98,41 @@ colcon build \
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd ~/219_ws
-source install/setup.bash
+cd ./219_ws
+source ./install/setup.bash
 ros2 launch sysu219_guide_controller gazebo.launch.py
 ```
 
-终端二启动原键盘控制，按平时的流程进入 5 号，检查站立、原地踏步和短距离行走。
+终端二启动原键盘程序，站稳后进入 5 号，检查原地踏步、起步和行走。
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd ~/219_ws
-source install/setup.bash
+cd ./219_ws
+source ./install/setup.bash
 ros2 run keyboard_input keyboard_input
 ```
 
-Gazebo 这一步只看动作。原程序若在 `/tmp` 写出诊断日志，预演时留在原处，跳过归档。确认动作后结束 Gazebo 和这次的键盘节点，再切到真机。
+Gazebo 只做预演，原程序若在 `/tmp` 写出仿真诊断日志，留在原处即可。确认动作后结束 Gazebo 和本次键盘节点，再切到真机。
 
 ### 启动真机并归档
 
-终端一启动真机。
+终端一加载内置工作区环境，使用新工程的真机启动入口。该入口沿用原版硬件配置、控制器和启动顺序，只改了 RViz 的启动方式，让它继承当前终端的 ROS 环境。
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd ~/219_ws
-source install/setup.bash
-ros2 launch sysu219_guide_controller robot_hardware.launch.py
+source ./219_ws/install/setup.bash
+ros2 launch "$PWD/launch/robot_hardware_workspace.launch.py"
 ```
 
-终端二用与 Gazebo 相同的环境和键盘启动命令。
+终端二从本工程根目录启动键盘。
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd ~/219_ws
-source install/setup.bash
+source ./219_ws/install/setup.bash
 ros2 run keyboard_input keyboard_input
 ```
 
-按原流程站稳后进入 5 号，完成踏步和行走，再回到固定站立等待日志落盘。随后在独立标定工程根目录执行[真机采集说明](data/ground_trials/README.md)中的归档命令。
+按原流程站稳后进入 5 号，完成踏步和行走，再回到固定站立等待日志落盘。随后从本工程根目录按[真机采集说明](data/ground_trials/README.md)归档。
 ## 来源和许可
 
 机械参数和参考数据源自公开的 219_ws 归档。许可取自该工程的 quadruped ROS 2 control 包。见 [LICENSE](LICENSE)。
